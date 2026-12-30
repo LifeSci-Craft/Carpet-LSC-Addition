@@ -64,7 +64,8 @@ public final class RightClickHarvest
 
         Block.dropResources(state, level, pos, null, player, ItemStack.EMPTY);
         level.setBlockAndUpdate(pos, replanted);
-        level.playSound(null, pos, state.getSoundType().getBreakSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
+        state.getSounds(level).breakSound().ifPresent(
+                sound -> level.playSound(null, pos, sound.value(), SoundSource.BLOCKS, 1.0F, 1.0F));
         return true;
     }
 

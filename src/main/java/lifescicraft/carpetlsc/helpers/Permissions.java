@@ -1,15 +1,19 @@
 package lifescicraft.carpetlsc.helpers;
 
-import carpet.CarpetServer;
+import carpet.utils.CommandHelper;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.commands.Commands;
+import net.minecraft.server.permissions.PermissionCheck;
+
+import java.util.function.BooleanSupplier;
+import java.util.function.Predicate;
 
 /**
  * Who may use the commands this mod adds.
  *
- * <p>Everything is operator only on a dedicated server; a singleplayer world has no operators to
- * speak of, so the player who owns the world is allowed.
+ * <p>Minecraft 26.4 requires command node predicates to be {@code PermissionProviderCheck}
+ * instances rather than arbitrary lambdas. All helpers here return compatible predicates built on
+ * top of vanilla's {@link Commands#hasPermission} and Carpet's {@link CommandHelper}.
  */
 public final class Permissions
 {
@@ -17,21 +21,16 @@ public final class Permissions
     {
     }
 
-    public static boolean isOp(CommandSourceStack source)
+    /** Requires operator / gamemaster permission (console and OP players pass). */
+    public static Predicate<CommandSourceStack> op()
     {
-        MinecraftServer server = CarpetServer.minecraft_server;
+        return Commands.hasPermission(new PermissionCheck.Require(
+                net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER));
+    }
 
-        if (server == null)
-        {
-            return false;
-        }
-
-        if (server.isSingleplayer())
-        {
-            return true;
-        }
-
-        return source.getEntity() instanceof ServerPlayer player
-                && server.getPlayerList().isOp(player.nameAndId());
+    /** Requires both the given Carpet rule condition and operator permission. */
+    public static Predicate<CommandSourceStack> opAnd(BooleanSupplier condition)
+    {
+        return CommandHelper.andRequirements(CommandHelper.requireCondition(condition), op());
     }
 }

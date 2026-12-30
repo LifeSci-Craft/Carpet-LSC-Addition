@@ -52,9 +52,9 @@ public abstract class ChatComponentItemIconMixin
     public abstract int getLinesPerPage();
 
     @Inject(
-            method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;IIILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V",
+            method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;ILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V",
             at = @At("TAIL"))
-    private void carpetLsc$drawItemIcons(GuiGraphicsExtractor graphics, Font font, int ticks, int mouseX, int mouseY,
+    private void carpetLsc$drawItemIcons(GuiGraphicsExtractor graphics, Font font, int ticks,
                                          ChatComponent.DisplayMode mode, boolean changeCursor, CallbackInfo ci)
     {
         if (this.trimmedMessages.isEmpty()
@@ -74,6 +74,9 @@ public abstract class ChatComponentItemIconMixin
         double lineSpacing = this.minecraft.options.chatLineSpacing().get();
         int entryHeight = (int) (CARPET_LSC_LINE_HEIGHT * (lineSpacing + 1.0));
         int entryBottomToMessageY = (int) Math.round(8.0 * (lineSpacing + 1.0) - 4.0 * lineSpacing);
+
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
 
         // The chat pose is chatScale + a 4px indent, so screen coordinates map back to chat
         // coordinates by inverting those two steps.

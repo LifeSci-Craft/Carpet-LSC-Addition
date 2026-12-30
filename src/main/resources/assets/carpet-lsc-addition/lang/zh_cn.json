@@ -1,8 +1,5 @@
 {
-  // 分类
   "carpet.category.lsc": "LSC",
-
-  // 规则名（显示在 /carpet 列表中）
   "carpet.rule.TotemWrench.name": "不死图腾扳手",
   "carpet.rule.InventoryTotem.name": "背包图腾保命",
   "carpet.rule.AccurateBlockPlacement.name": "精准放置协议",
@@ -30,8 +27,6 @@
   "carpet.rule.VehicleFireworkBoost.name": "载具烟花加速",
   "carpet.rule.VehicleInstantStop.name": "载具急停",
   "carpet.rule.HappyGhastBoost.name": "乐魂烟花加速",
-
-  // 规则说明
   "carpet.rule.TotemWrench.desc": "手持不死图腾可转置方块：主手右键点击方块会转动该方块，副手持有时则反转方块放置朝向。",
 
   "carpet.rule.InventoryTotem.desc": "放在背包里的不死图腾也能在玩家即将死亡时消耗并触发效果。",
@@ -86,8 +81,6 @@
   "carpet.rule.VehicleInstantStop.desc": "离开矿车或船时载具立刻停下。all 两种载具都生效，也可只选 minecart 或 boat。",
 
   "carpet.rule.HappyGhastBoost.desc": "乘坐快乐恶魂时使用烟花火箭，会朝当前移动方向冲刺一段，档位越高冲得越远。",
-
-  // 指令回显
   "carpet-lsc-addition.ping.result": "你的延迟为：%s 毫秒",
   "carpet-lsc-addition.ping.notPlayer": "只有玩家才能查询自己的延迟。",
   "carpet-lsc-addition.mcdr.notPlayer": "只有玩家才能使用 /!! 指令。",
@@ -98,10 +91,8 @@
   "carpet-lsc-addition.dimension.overworld": "主世界",
   "carpet-lsc-addition.dimension.the_nether": "下界",
   "carpet-lsc-addition.dimension.the_end": "末地",
-
-  // 村民背包
-  "carpet-lsc-addition.lsc.lsc.set": "已设置 %s 的 %s 为 %s",
-  "carpet-lsc-addition.lsc.lsc.invalid": "无效的取值：%s 的 %s 不能是 %s",
+  "carpet-lsc-addition.lsc.set": "已设置 %s 的 %s 为 %s",
+  "carpet-lsc-addition.lsc.invalid": "无效的取值：%s 的 %s 不能是 %s",
   "carpet-lsc-addition.fletching.title": "制造弓箭",
   "carpet-lsc-addition.villager.title": "村民 %s 的背包",
   "carpet-lsc-addition.villager.backpack": "村民背包",

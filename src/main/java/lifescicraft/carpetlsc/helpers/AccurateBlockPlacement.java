@@ -13,7 +13,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.ComparatorMode;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.Half;
-import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.phys.Vec3;
 
@@ -34,9 +33,9 @@ public final class AccurateBlockPlacement
     {
     }
 
-    public static BlockState alternativeBlockPlacement(Block block, BlockPlaceContext context)
+    public static BlockState alternativeBlockPlacement(Block block, BlockPlaceContext context, BlockState state)
     {
-        if (!CarpetLscSettings.AccurateBlockPlacement)
+        if (!CarpetLscSettings.AccurateBlockPlacement || state == null)
         {
             return null;
         }
@@ -44,17 +43,16 @@ public final class AccurateBlockPlacement
         Vec3 hitPos = context.getClickLocation();
         BlockPos blockPos = context.getClickedPos();
         double relativeHitX = hitPos.x - blockPos.getX();
-        BlockState state = block.getStateForPlacement(context);
 
         // Nothing encoded in the hit vector: leave vanilla behaviour untouched.
-        if (relativeHitX < 2.0 || state == null)
+        if (relativeHitX < 2.0)
         {
             return null;
         }
 
         int protocolValue = ((int) relativeHitX - 2) / 2;
 
-        EnumProperty<Direction> directionProp = getFirstDirectionProperty(state);
+        EnumProperty<Direction> directionProp = BlockPlacement.firstDirectionProperty(state);
 
         if (directionProp != null)
         {
@@ -133,20 +131,5 @@ public final class AccurateBlockPlacement
         }
 
         return state;
-    }
-
-    @SuppressWarnings("unchecked")
-    private static EnumProperty<Direction> getFirstDirectionProperty(BlockState state)
-    {
-        for (Property<?> property : state.getProperties())
-        {
-            if (property instanceof EnumProperty<?> enumProperty
-                    && enumProperty.getValueClass() == Direction.class)
-            {
-                return (EnumProperty<Direction>) enumProperty;
-            }
-        }
-
-        return null;
     }
 }

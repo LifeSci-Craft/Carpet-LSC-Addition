@@ -36,9 +36,11 @@ public final class TradingPostOptimizer
 
     private static boolean isWorker(Villager villager)
     {
-        VillagerProfession profession = villager.getVillagerData().profession().value();
+        var data = villager.getVillagerData();
+        var profession = data.profession();
 
-        return !"none".equals(profession.name().getString().toLowerCase(java.util.Locale.ROOT))
-                && villager.getVillagerData().level() > 1;
+        return !profession.is(VillagerProfession.NONE)
+                && !profession.is(VillagerProfession.NITWIT)
+                && data.level() > 1;
     }
 }

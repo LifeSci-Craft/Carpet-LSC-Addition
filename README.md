@@ -1,22 +1,22 @@
 # Carpet LSC Addition
 
-> Fabric Carpet 拓展模组：不死图腾扳手、精准放置协议、树叶快速腐烂等 15 条规则。
+> Fabric Carpet 拓展模组：不死图腾扳手、精准放置协议、树叶快速腐烂等 27 条规则。
 
-[![Minecraft](https://img.shields.io/badge/minecraft-26.1--26.3-blue)](https://www.minecraft.net/)
+[![Minecraft](https://img.shields.io/badge/minecraft-26.4--26.4.1-blue)](https://www.minecraft.net/)
 [![Fabric](https://img.shields.io/badge/fabric-%3E%3D0.19.5-blue)](https://fabricmc.net/)
 [![Carpet](https://img.shields.io/badge/carpet-%3E%3D26.1-blue)](https://github.com/gnembon/fabric-carpet)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 **简体中文**（本页） | [English](README_en.md)
 
-服务端模组，玩家无需安装。15 条规则默认全部关闭，用 `/carpet <规则> <true|false>` 逐个开启，
-在 `/carpet` 里归入 `LSC` 分类。客户端可选安装本模组，用于在聊天中显示物品图标。
+服务端模组，玩家无需安装。27 条规则默认全部关闭，用 `/carpet <规则> <true|false>` 逐个开启，
+在 `/carpet` 里归入 `LSC` 分类。客户端可选安装本模组，用于在聊天中显示物品图标（使用 `FletchingTable` 时客户端也需安装）。
 
 ## 基本信息
 
 | 项目 | 值 |
 | --- | --- |
-| Minecraft | 26.1 – 26.3 |
+| Minecraft | 26.4 – 26.4.1（`>=26.4 <26.5`） |
 | Fabric Loader | >= 0.19.5 |
 | fabric-carpet | >= 26.1 |
 | Java | >= 25 |
@@ -40,7 +40,7 @@
 | `FastLeafDecay` | `false` | 砍倒树木后，该树的树叶在数秒内逐层腐烂。 |
 | `FastZombieCure` | `false` | 僵尸村民获得虚弱与金苹果后 3 秒完成转化；开启后可直接用虚弱药水右键施加虚弱并留下空瓶。 |
 | `FletchingTable` | `false` | 右键制箭台打开制箭界面，两格只收箭与制箭材料，产物按原版配方计算。 |
-| `HappyGhastBoost` | `off` | 乘坐快乐恶魂时用烟花火箭冲刺，可选档位 `1` / `2` / `3`。 |
+| `HappyGhastBoost` | `false` | 乘坐快乐恶魂时用烟花火箭冲刺，可通过 `/lsc ghast ...` 调整参数。 |
 | `InventoryTotem` | `false` | 放在背包里的不死图腾也能防止死亡。 |
 | `McdrCommandBridge` | `false` | 启用 `/!!` 把 MCDR 指令交给 MCDR 处理。 |
 | `NoFarmlandTrample` | `false` | 耕地防踩踏：`true` 永不破坏，填数字则连续踩踏超过该次数后才变回泥土。 |
@@ -50,9 +50,9 @@
 | `SkipCommandConfirm` | `false` | 需要更高权限的指令不再弹确认窗。 |
 | `TotemWrench` | `false` | 把不死图腾当作扳手使用。 |
 | `TradePreview` | `false` | 交易预知：村民背包显示该村民各等级会卖的全部物品，交易列标题改为「所有交易项」。 |
-| `VehicleFireworkBoost` | `off` | 乘坐矿车或船时用烟花火箭朝视线方向加速，可选档位 `1` / `2` / `3`。 |
+| `VehicleFireworkBoost` | `false` | 乘坐矿车或船时用烟花火箭加速，可通过 `/lsc boat|minecart ...` 调整参数。 |
 | `VehicleInstantStop` | `off` | 离开载具时立刻停下，可选 `all` / `minecart` / `boat`。 |
-| `VillagerBackpack` | `false` | 被命名牌改过名的村民，蹲下右键可打开它的背包界面。 |
+| `VillagerBackpack` | `false` | 蹲下右键被命名牌改过名或被困在 1 格空间内的村民，打开它的背包界面。 |
 | `VillagerTradeOptimization` | `false` | 有职业且等级高于新手的村民被困在 1 格空间时冻结其寻路，降低大型交易所开销。 |
 
 ### `TotemWrench`
@@ -204,7 +204,7 @@
 
 ### `VillagerBackpack`
 
-被命名牌改过名的村民，蹲下右键打开它的背包界面（原版箱子界面，客户端不装本模组也能看到）。
+蹲下右键村民打开它的背包界面（原版箱子界面，客户端不装本模组也能看到）。被命名牌改过名的村民随时可开，被困在 1 格空间（四周脚部高度受阻）的普通村民也可打开。
 
 | 位置 | 内容 |
 | --- | --- |
@@ -213,7 +213,7 @@
 | 中间列 | 职业（工作方块）、交易等级（附魔之瓶）、价格情况（绿宝石 / 不死图腾 / 不祥之瓶） |
 | 底部 | 屏障关闭界面；翻页箭头在交易超过一页时才出现 |
 
-只接受村民本身会主动拾取的物品（走原版 `wantsToPickUp` 判定）；三个图标格为只读。
+只接受村民本身会主动拾取的物品（原版食物/种子或 `wantsToPickUp` 判定）；三个图标格为只读。
 
 ### `FletchingTable`
 
@@ -238,8 +238,10 @@
 
 | 命令 | 说明 |
 | --- | --- |
-| `/ping` | 查看自己到服务器的延迟。需要 `commandPing`。 |
-| `/!! <指令>` | 把 MCDR 指令转发给 MCDR。需要 `mcdrCommandBridge`。 |
+| `/ping` | 查看自己到服务器的延迟。需要 `commandPing` 与管理员权限。 |
+| `/!! <指令>` | 把 MCDR 指令转发给 MCDR。需要 `mcdrCommandBridge` 与管理员权限。 |
+| `/lsc [载具 参数 数值]` | 查看或调整 `boat` / `minecart` / `ghast` 的烟花加速参数（`acceleration`、`duration`、`decay`）。需要管理员权限。 |
+| `/lscwaypoint` | 重新发送自己上次死亡坐标的 Xaero 分享文本。需要管理员权限。 |
 
 ## 配置
 
@@ -264,7 +266,7 @@
 Carpet 为编译期依赖，从 `libs/` 解析。把 Carpet 的 jar 放为 `libs/fabric-carpet.jar`，或显式指定：
 
 ```bash
-./gradlew build -Pcarpet_jar=/path/to/fabric-carpet-26.3.jar
+./gradlew build -Pcarpet_jar=/path/to/fabric-carpet-26.4.1.jar
 ```
 
 ## License

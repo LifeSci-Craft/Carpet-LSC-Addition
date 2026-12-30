@@ -1,11 +1,12 @@
 package lifescicraft.carpetlsc.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import lifescicraft.carpetlsc.CarpetLscSettings;
 import lifescicraft.carpetlsc.helpers.McdrBridge;
+import lifescicraft.carpetlsc.helpers.Permissions;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -28,9 +29,8 @@ public final class McdrBridgeCommand
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher)
     {
         dispatcher.register(Commands.literal(McdrBridge.COMMAND_PREFIX)
-                .requires(source -> CarpetLscSettings.McdrCommandBridge)
-                .requires(lifescicraft.carpetlsc.helpers.Permissions::isOp)
-                .then(Commands.argument("command", StringArgumentType.greedyString())
+                .requires(Permissions.opAnd(() -> CarpetLscSettings.McdrCommandBridge))
+                .then(Commands.argument("command", StringArgument.greedyString())
                         .executes(context ->
                         {
                             CommandSourceStack source = context.getSource();
@@ -42,7 +42,7 @@ public final class McdrBridgeCommand
                                 return 0;
                             }
 
-                            McdrBridge.forward(player, StringArgumentType.getString(context, "command"));
+                            McdrBridge.forward(player, StringArgument.getString(context, "command"));
                             return 1;
                         })));
     }

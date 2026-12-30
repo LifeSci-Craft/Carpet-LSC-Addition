@@ -2,6 +2,7 @@ package lifescicraft.carpetlsc.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
 import lifescicraft.carpetlsc.helpers.DeathCoordinates;
+import lifescicraft.carpetlsc.helpers.Permissions;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.server.level.ServerPlayer;
@@ -16,10 +17,14 @@ public final class WaypointCommand
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher)
     {
         dispatcher.register(Commands.literal("lscwaypoint")
-                .requires(lifescicraft.carpetlsc.helpers.Permissions::isOp)
-                .requires(source -> source.getEntity() instanceof ServerPlayer)
+                .requires(Permissions.op())
                 .executes(context -> {
-                    DeathCoordinates.resend((ServerPlayer) context.getSource().getEntity());
+                    ServerPlayer player = context.getSource().getPlayer();
+                    if (player == null)
+                    {
+                        return 0;
+                    }
+                    DeathCoordinates.resend(player);
                     return 1;
                 }));
     }

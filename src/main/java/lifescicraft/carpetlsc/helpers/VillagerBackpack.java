@@ -38,8 +38,10 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Opens a chest-like view of a named villager's inventory (rule {@code VillagerBackpack}).
@@ -110,7 +112,7 @@ public final class VillagerBackpack
 
     /**
      * Whether the villager is boxed into a single block: standing on something solid with all four
-     * sides blocked at both foot and head height, so it has nowhere to walk.
+     * horizontal sides blocked at foot height, so it cannot walk out of its stall.
      */
     public static boolean isConfined(Villager villager)
     {
@@ -138,23 +140,26 @@ public final class VillagerBackpack
         return !level.getBlockState(pos).getCollisionShape(level, pos).isEmpty();
     }
 
-    /** Villagers whose backpack screen is open; kept out of NBT so a crash cannot leave them stuck. */
-    private static final java.util.Set<java.util.UUID> FROZEN = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    /**
+     * Ref-counted villagers whose backpack screen is open; kept out of NBT so a crash cannot leave
+     * them stuck, and ref-counted so two viewers closing in order do not unfreeze early.
+     */
+    private static final Map<UUID, Integer> FROZEN_COUNTS = new ConcurrentHashMap<>();
 
     private static void freeze(Villager villager)
     {
-        FROZEN.add(villager.getUUID());
+        FROZEN_COUNTS.merge(villager.getUUID(), 1, Integer::sum);
     }
 
     private static void unfreeze(Villager villager)
     {
-        FROZEN.remove(villager.getUUID());
+        FROZEN_COUNTS.computeIfPresent(villager.getUUID(), (id, count) -> count > 1 ? count - 1 : null);
     }
 
     /** Called from the villager's own tick: hold it in place without touching its AI state. */
     public static void tick(Villager villager)
     {
-        if (!FROZEN.contains(villager.getUUID()))
+        if (FROZEN_COUNTS.isEmpty() || !FROZEN_COUNTS.containsKey(villager.getUUID()))
         {
             return;
         }
@@ -437,7 +442,8 @@ public final class VillagerBackpack
             // collectable set is spelled out here.
             return contains(VILLAGER_SLOTS, slot)
                     && (COLLECTABLE.contains(stack.getItem())
-                            || villager.wantsToPickUp((ServerLevel) villager.level(), stack));
+                            || (villager.level() instanceof ServerLevel serverLevel
+                                    && villager.wantsToPickUp(serverLevel, stack)));
         }
 
         @Override
@@ -514,7 +520,7 @@ public final class VillagerBackpack
                     .withColor(colour)
                     .withBold(true)
                     .withItalic(false)));
-            stack.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(false, new LinkedHashSet<>()));
+            stack.set(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT);
             return stack;
         }
 
@@ -588,11 +594,11 @@ public final class VillagerBackpack
                 }
                 else if (contains(VILLAGER_SLOTS, slot.index))
                 {
-                    rebuilt.add(new VillagerSlot(slot.container, slot.index, slot.x, slot.y));
+                    rebuilt.add(new VillagerSlot(slot.container, slot.index, slot.x, slot.y, slot.getSection()));
                 }
                 else
                 {
-                    rebuilt.add(new LockedSlot(slot.container, slot.index, slot.x, slot.y));
+                    rebuilt.add(new LockedSlot(slot.container, slot.index, slot.x, slot.y, slot.getSection()));
                 }
             }
 
@@ -639,9 +645,9 @@ public final class VillagerBackpack
         /** The villager's own slots: take freely, put back only what it would pick up itself. */
         private static final class VillagerSlot extends Slot
         {
-            VillagerSlot(Container container, int index, int x, int y)
+            VillagerSlot(Container container, int index, int x, int y, Slot.Section section)
             {
-                super(container, index, x, y);
+                super(container, index, x, y, section);
             }
 
             @Override
@@ -653,9 +659,9 @@ public final class VillagerBackpack
 
         private static final class LockedSlot extends Slot
         {
-            LockedSlot(Container container, int index, int x, int y)
+            LockedSlot(Container container, int index, int x, int y, Slot.Section section)
             {
-                super(container, index, x, y);
+                super(container, index, x, y, section);
             }
 
             @Override
