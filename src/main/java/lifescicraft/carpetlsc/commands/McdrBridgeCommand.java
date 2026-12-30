@@ -2,12 +2,12 @@ package lifescicraft.carpetlsc.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
 import lifescicraft.carpetlsc.CarpetLscSettings;
+import lifescicraft.carpetlsc.helpers.LscText;
 import lifescicraft.carpetlsc.helpers.McdrBridge;
 import lifescicraft.carpetlsc.helpers.Permissions;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.StringArgument;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
@@ -38,7 +38,7 @@ public final class McdrBridgeCommand
 
                             if (player == null)
                             {
-                                source.sendFailure(Component.translatable("carpet-lsc-addition.mcdr.notPlayer"));
+                                source.sendFailure(LscText.translatable("carpet-lsc-addition.mcdr.notPlayer"));
                                 return 0;
                             }
 

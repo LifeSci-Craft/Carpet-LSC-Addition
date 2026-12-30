@@ -4,6 +4,7 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import lifescicraft.carpetlsc.helpers.BoostConfig;
+import lifescicraft.carpetlsc.helpers.LscText;
 import lifescicraft.carpetlsc.helpers.Permissions;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -46,12 +47,12 @@ public final class LscCommand
 
         if (!BoostConfig.set(vehicle, value, number))
         {
-            context.getSource().sendFailure(Component.translatable("carpet-lsc-addition.lsc.invalid",
+            context.getSource().sendFailure(LscText.translatable("carpet-lsc-addition.lsc.invalid",
                     vehicle, value, number));
             return 0;
         }
 
-        context.getSource().sendSuccess(() -> Component.translatable("carpet-lsc-addition.lsc.set",
+        context.getSource().sendSuccess(() -> LscText.translatable("carpet-lsc-addition.lsc.set",
                 vehicle, value, number), false);
         return 1;
     }

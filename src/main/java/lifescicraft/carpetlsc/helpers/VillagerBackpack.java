@@ -339,10 +339,10 @@ public final class VillagerBackpack
             return switch (slot)
             {
                 case ICON_BACKPACK -> bold(new ItemStack(Items.CHEST),
-                        Component.translatable("carpet-lsc-addition.villager.backpack"),
+                        LscText.translatable("carpet-lsc-addition.villager.backpack"),
                         ChatFormatting.GOLD);
                 case ICON_TRADES -> bold(new ItemStack(Items.ENDER_CHEST),
-                        Component.translatable(CarpetLscSettings.TradePreview
+                        LscText.translatable(CarpetLscSettings.TradePreview
                                 ? "carpet-lsc-addition.villager.tradesAll"
                                 : "carpet-lsc-addition.villager.trades"),
                         ChatFormatting.LIGHT_PURPLE);
@@ -350,16 +350,16 @@ public final class VillagerBackpack
                 case ICON_LEVEL -> levelIcon();
                 case ICON_DISCOUNT -> discountIcon();
                 case ICON_CLOSE -> bold(new ItemStack(Items.BARRIER),
-                        Component.translatable("carpet-lsc-addition.villager.close"),
+                        LscText.translatable("carpet-lsc-addition.villager.close"),
                         ChatFormatting.RED);
                 case ICON_PREVIOUS -> page > 0
                         ? bold(new ItemStack(Items.ARROW),
-                                Component.translatable("carpet-lsc-addition.villager.previousPage"),
+                                LscText.translatable("carpet-lsc-addition.villager.previousPage"),
                                 ChatFormatting.WHITE)
                         : separator();
                 case ICON_NEXT -> page < pageCount() - 1
                         ? bold(new ItemStack(Items.ARROW),
-                                Component.translatable("carpet-lsc-addition.villager.nextPage"),
+                                LscText.translatable("carpet-lsc-addition.villager.nextPage"),
                                 ChatFormatting.WHITE)
                         : separator();
                 default -> tradeOrSeparator(slot);
@@ -470,7 +470,7 @@ public final class VillagerBackpack
             int level = villager.getVillagerData().level();
 
             return bold(new ItemStack(Items.EXPERIENCE_BOTTLE),
-                    Component.translatable("carpet-lsc-addition.villager.level." + level),
+                    LscText.translatable("carpet-lsc-addition.villager.level." + level),
                     ChatFormatting.AQUA);
         }
 
@@ -491,26 +491,26 @@ public final class VillagerBackpack
             if (discounted)
             {
                 return bold(new ItemStack(Items.TOTEM_OF_UNDYING),
-                        Component.translatable("carpet-lsc-addition.villager.discount.yes"),
+                        LscText.translatable("carpet-lsc-addition.villager.discount.yes"),
                         ChatFormatting.GREEN);
             }
 
             if (markedUp)
             {
                 return bold(new ItemStack(Items.OMINOUS_BOTTLE),
-                        Component.translatable("carpet-lsc-addition.villager.discount.markup"),
+                        LscText.translatable("carpet-lsc-addition.villager.discount.markup"),
                         ChatFormatting.DARK_RED);
             }
 
             return bold(new ItemStack(Items.EMERALD),
-                    Component.translatable("carpet-lsc-addition.villager.discount.no"),
+                    LscText.translatable("carpet-lsc-addition.villager.discount.no"),
                     ChatFormatting.GRAY);
         }
 
         private static ItemStack separator()
         {
             return bold(new ItemStack(Items.STAINED_GLASS_PANE.gray()),
-                    Component.translatable("carpet-lsc-addition.villager.separator"),
+                    LscText.translatable("carpet-lsc-addition.villager.separator"),
                     ChatFormatting.DARK_GRAY);
         }
 
@@ -554,7 +554,7 @@ public final class VillagerBackpack
         @Override
         public Component getDisplayName()
         {
-            return Component.translatable("carpet-lsc-addition.villager.title", villager.getDisplayName());
+            return LscText.translatable("carpet-lsc-addition.villager.title", villager.getDisplayName());
         }
 
         @Override

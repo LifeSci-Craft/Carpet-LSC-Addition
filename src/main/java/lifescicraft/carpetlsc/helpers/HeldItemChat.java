@@ -138,7 +138,7 @@ public final class HeldItemChat
         return Component.empty()
                 .withStyle(Style.EMPTY.withColor(ChatFormatting.LIGHT_PURPLE))
                 .append(Component.literal("["))
-                .append(Component.translatable("carpet-lsc-addition.chat.emptyHand"))
+                .append(LscText.translatable("carpet-lsc-addition.chat.emptyHand"))
                 .append(Component.literal("]"));
     }
 }

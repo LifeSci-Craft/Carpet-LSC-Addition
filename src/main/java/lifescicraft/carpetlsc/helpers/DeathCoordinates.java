@@ -53,7 +53,7 @@ public final class DeathCoordinates
         BlockPos pos = player.blockPosition();
         Level level = player.level();
 
-        Component message = Component.translatable(
+        Component message = LscText.translatable(
                 "carpet-lsc-addition.death.coordinates",
                 player.getDisplayName(),
                 coordinates(pos),
@@ -89,7 +89,7 @@ public final class DeathCoordinates
             return Component.literal(id.toString()).withStyle(dimensionColor(path));
         }
 
-        return Component.translatable("carpet-lsc-addition.dimension." + path)
+        return LscText.translatable("carpet-lsc-addition.dimension." + path)
                 .withStyle(dimensionColor(path));
     }
 
@@ -140,8 +140,8 @@ public final class DeathCoordinates
                 .withUnderlined(true)
                 .withClickEvent(new ClickEvent.RunCommand("/lscwaypoint"))
                 .withHoverEvent(new HoverEvent.ShowText(
-                        Component.translatable("carpet-lsc-addition.death.addWaypoint.hover")));
+                        LscText.translatable("carpet-lsc-addition.death.addWaypoint.hover")));
 
-        return Component.translatable("carpet-lsc-addition.death.addWaypoint").withStyle(style);
+        return LscText.translatable("carpet-lsc-addition.death.addWaypoint").withStyle(style);
     }
 }
