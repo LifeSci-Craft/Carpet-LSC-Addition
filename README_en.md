@@ -1,6 +1,6 @@
 # Carpet LSC Addition
 
-> A Fabric Carpet extension: totem wrench, accurate block placement, fast leaf decay and 12 more rules.
+> A Fabric Carpet extension: totem wrench, accurate block placement, fast leaf decay and 24 more rules.
 
 [![Minecraft](https://img.shields.io/badge/minecraft-26.1--26.3-blue)](https://www.minecraft.net/)
 [![Fabric](https://img.shields.io/badge/fabric-%3E%3D0.19.5-blue)](https://fabricmc.net/)
@@ -9,15 +9,15 @@
 
 [简体中文](README.md) | **English** (this page)
 
-A server-side mod; players do not need to install it. All 15 rules are off by default and are
+A server-side mod; players do not need to install it. All 27 rules are off by default and are
 enabled one at a time with `/carpet <rule> <true|false>`. In `/carpet` they are grouped under the
-`LSC` category. Installing the mod on a client is optional and only adds chat item icons.
+`LSC` category. Installing the mod on a client is optional and adds chat item icons (also required on clients when using `FletchingTable`).
 
 ## Basic information
 
 | Item | Value |
 | --- | --- |
-| Minecraft | 26.1 – 26.3 |
+| Minecraft | 26.1 – 26.3 (`>=26.1 <26.4`; see `main` for 26.4+) |
 | Fabric Loader | >= 0.19.5 |
 | fabric-carpet | >= 26.1 |
 | Java | >= 25 |
@@ -41,7 +41,7 @@ enabled one at a time with `/carpet <rule> <true|false>`. In `/carpet` they are 
 | `FastLeafDecay` | `false` | Leaves decay layer by layer within a few seconds once their tree is chopped down. |
 | `FastZombieCure` | `false` | A zombie villager cures in three seconds; a weakness potion can also be used by hand and leaves a bottle. |
 | `FletchingTable` | `false` | Right-click a fletching table to craft arrows; the slots only take arrows and arrow materials. |
-| `HappyGhastBoost` | `off` | A firework rocket dashes the happy ghast you ride; levels `1` / `2` / `3`. |
+| `HappyGhastBoost` | `false` | A firework rocket dashes the happy ghast you ride; tune with `/lsc ghast ...`. |
 | `InventoryTotem` | `false` | A totem of undying in the inventory prevents death. |
 | `McdrCommandBridge` | `false` | Enables `/!!` so MCDR commands run as a command instead of chat. |
 | `NoFarmlandTrample` | `false` | `true` never breaks farmland; a number allows that many tramples before it breaks. |
@@ -51,9 +51,9 @@ enabled one at a time with `/carpet <rule> <true|false>`. In `/carpet` they are 
 | `SkipCommandConfirm` | `false` | Privileged commands no longer ask for confirmation. |
 | `TotemWrench` | `false` | Use a totem of undying as a wrench. |
 | `TradePreview` | `false` | Trade preview: the backpack lists every item the villager will ever sell, and the header becomes All trades. |
-| `VehicleFireworkBoost` | `off` | A firework rocket pushes the boat or minecart you ride along your look direction; levels `1` / `2` / `3`. |
+| `VehicleFireworkBoost` | `false` | A firework rocket pushes the boat or minecart you ride; tune with `/lsc boat|minecart ...`. |
 | `VehicleInstantStop` | `off` | The vehicle stops when you get off; `all` / `minecart` / `boat`. |
-| `VillagerBackpack` | `false` | Sneak and right-click a villager renamed with a name tag to open its backpack. |
+| `VillagerBackpack` | `false` | Sneak and right-click a named or 1-block-confined villager to open its backpack. |
 | `VillagerTradeOptimization` | `false` | Freezes the pathfinding of a boxed-in villager that has a profession and is past novice. |
 
 ### `TotemWrench`
@@ -232,17 +232,12 @@ the client does not need Fabric API.
 
 Needs the mod on both the client and the server.
 
-## Installation
-
-1. Install Fabric Loader 0.19.5 or newer, plus Fabric API for your Minecraft version.
-2. Server: put `fabric-carpet` and this mod in the server's `mods` directory.
-3. Client (optional): put this mod in the client's `mods` directory to get the item icons; it needs
-   Fabric API (which loads mod resources) but not `fabric-carpet`.
-
 ### `VillagerBackpack`
 
-Sneak and right-click a villager that has been renamed with a name tag to open its backpack. It is a
-plain vanilla chest screen, so a client without this mod still sees it.
+Sneak and right-click a villager to open its backpack. It works on any villager renamed with a name
+tag, as well as villagers confined to a single block (solid floor and all four horizontal sides
+blocked at foot height). It is a plain vanilla chest screen, so a client without this mod still sees
+it.
 
 | Row | Contents |
 | --- | --- |
@@ -251,15 +246,24 @@ plain vanilla chest screen, so a client without this mod still sees it.
 | Middle column | Profession (workstation), trade level (bottle o' enchanting), price situation (emerald / totem / ominous bottle) |
 | Bottom | A barrier closes the screen; page arrows appear only when the trades need more than one page |
 
-Only items that villager would pick up on its own can go in (vanilla `wantsToPickUp`); the three icon
-slots are read-only.
+Only items that villager would pick up on its own can go in (vanilla food/seeds or `wantsToPickUp`);
+the three icon slots are read-only.
+
+## Installation
+
+1. Install Fabric Loader 0.19.5 or newer, plus Fabric API for your Minecraft version.
+2. Server: put `fabric-carpet` and this mod in the server's `mods` directory.
+3. Client (optional): put this mod in the client's `mods` directory to get the item icons; it needs
+   Fabric API (which loads mod resources) but not `fabric-carpet`.
 
 ## Commands
 
 | Command | Description |
 | --- | --- |
-| `/ping` | Show your latency to the server. Requires `commandPing`. |
-| `/!! <command>` | Forward an MCDR command to MCDR. Requires `mcdrCommandBridge`. |
+| `/ping` | Show your latency to the server. Requires `commandPing` and operator permission. |
+| `/!! <command>` | Forward an MCDR command to MCDR. Requires `mcdrCommandBridge` and operator permission. |
+| `/lsc [vehicle key value]` | View or tune firework boost values (`acceleration`, `duration`, `decay`) for `boat`, `minecart`, or `ghast`. Requires operator permission. |
+| `/lscwaypoint` | Resend Xaero's share line for your last death coordinates. Requires operator permission. |
 
 ## Configuration
 

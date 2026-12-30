@@ -33,7 +33,7 @@ public final class HeldItemChat
     private static final char TOKEN = '#';
 
     /** Guards the re-broadcast from re-entering the mixin. */
-    private static boolean rewriting = false;
+    private static final ThreadLocal<Boolean> REWRITING = ThreadLocal.withInitial(() -> Boolean.FALSE);
 
     private HeldItemChat()
     {
@@ -41,12 +41,19 @@ public final class HeldItemChat
 
     public static boolean isRewriting()
     {
-        return rewriting;
+        return REWRITING.get();
     }
 
     public static void setRewriting(boolean value)
     {
-        rewriting = value;
+        if (value)
+        {
+            REWRITING.set(Boolean.TRUE);
+        }
+        else
+        {
+            REWRITING.remove();
+        }
     }
 
     /**
@@ -131,7 +138,7 @@ public final class HeldItemChat
         return Component.empty()
                 .withStyle(Style.EMPTY.withColor(ChatFormatting.LIGHT_PURPLE))
                 .append(Component.literal("["))
-                .append(Component.translatable("carpet-lsc-addition.chat.emptyHand"))
+                .append(LscText.translatable("carpet-lsc-addition.chat.emptyHand"))
                 .append(Component.literal("]"));
     }
 }

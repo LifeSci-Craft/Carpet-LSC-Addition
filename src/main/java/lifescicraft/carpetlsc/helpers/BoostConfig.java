@@ -59,19 +59,7 @@ public final class BoostConfig
 
         String key = vehicle + "." + variable;
 
-        if (!VALUES.containsKey(key))
-        {
-            return false;
-        }
-
-        boolean inRange = switch (variable)
-        {
-            case "acceleration" -> value > 0.0 && value <= 5.0;
-            case "duration" -> value >= 0.5 && value <= 60.0;
-            default -> value >= 0.5 && value <= 6.0;
-        };
-
-        if (!inRange)
+        if (!VALUES.containsKey(key) || !isInRange(variable, value))
         {
             return false;
         }
@@ -79,6 +67,16 @@ public final class BoostConfig
         VALUES.put(key, value);
         save();
         return true;
+    }
+
+    private static boolean isInRange(String variable, double value)
+    {
+        return switch (variable)
+        {
+            case "acceleration" -> value > 0.0 && value <= 5.0;
+            case "duration" -> value >= 0.5 && value <= 60.0;
+            default -> value >= 0.5 && value <= 6.0;
+        };
     }
 
     public static double acceleration(String vehicle)
@@ -132,7 +130,13 @@ public final class BoostConfig
 
                 if (VALUES.containsKey(key))
                 {
-                    VALUES.put(key, Double.parseDouble(trimmed.substring(equals + 1).trim()));
+                    double parsed = Double.parseDouble(trimmed.substring(equals + 1).trim());
+                    String variable = key.substring(key.indexOf('.') + 1);
+
+                    if (isInRange(variable, parsed))
+                    {
+                        VALUES.put(key, parsed);
+                    }
                 }
             }
         }

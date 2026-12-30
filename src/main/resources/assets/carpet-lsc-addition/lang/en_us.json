@@ -1,8 +1,5 @@
 {
-  // Categories
   "carpet.category.lsc": "LSC",
-
-  // Rule display names (shown in the /carpet list)
   "carpet.rule.TotemWrench.name": "Totem Wrench",
   "carpet.rule.InventoryTotem.name": "Inventory Totem",
   "carpet.rule.AccurateBlockPlacement.name": "Accurate Block Placement",
@@ -30,8 +27,6 @@
   "carpet.rule.VehicleFireworkBoost.name": "Vehicle Firework Boost",
   "carpet.rule.VehicleInstantStop.name": "Vehicle Instant Stop",
   "carpet.rule.HappyGhastBoost.name": "Happy Ghast Boost",
-
-  // Rule descriptions
   "carpet.rule.TotemWrench.desc": "Hold a totem of undying to rotate blocks: right-click with it in the main hand to rotate the targeted block, or keep it in the off hand to invert block placement.",
 
   "carpet.rule.InventoryTotem.desc": "A totem of undying in your inventory still protects you from death.",
@@ -86,8 +81,6 @@
   "carpet.rule.VehicleInstantStop.desc": "A boat or minecart stops as soon as its rider leaves. all covers both, or pick minecart / boat only.",
 
   "carpet.rule.HappyGhastBoost.desc": "Using a firework rocket while riding a happy ghast dashes it along its current direction; higher levels dash further.",
-
-  // Command feedback
   "carpet-lsc-addition.ping.result": "Your ping is: %s ms",
   "carpet-lsc-addition.ping.notPlayer": "Only a player can check their own ping.",
   "carpet-lsc-addition.mcdr.notPlayer": "Only a player can use /!!.",
@@ -98,10 +91,8 @@
   "carpet-lsc-addition.dimension.overworld": "Overworld",
   "carpet-lsc-addition.dimension.the_nether": "Nether",
   "carpet-lsc-addition.dimension.the_end": "End",
-
-  // Villager backpack
-  "carpet-lsc-addition.lsc.lsc.set": "Set %s %s to %s",
-  "carpet-lsc-addition.lsc.lsc.invalid": "Invalid value: %s %s cannot be %s",
+  "carpet-lsc-addition.lsc.set": "Set %s %s to %s",
+  "carpet-lsc-addition.lsc.invalid": "Invalid value: %s %s cannot be %s",
   "carpet-lsc-addition.fletching.title": "Craft Arrows",
   "carpet-lsc-addition.villager.title": "Villager %s's Backpack",
   "carpet-lsc-addition.villager.backpack": "Villager Backpack",

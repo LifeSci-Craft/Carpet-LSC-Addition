@@ -2,9 +2,10 @@ package lifescicraft.carpetlsc.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
 import lifescicraft.carpetlsc.CarpetLscSettings;
+import lifescicraft.carpetlsc.helpers.LscText;
+import lifescicraft.carpetlsc.helpers.Permissions;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
@@ -23,8 +24,7 @@ public final class PingCommand
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher)
     {
         dispatcher.register(Commands.literal("ping")
-                .requires(lifescicraft.carpetlsc.helpers.Permissions::isOp)
-                .requires(source -> CarpetLscSettings.CommandPing)
+                .requires(Permissions.opAnd(() -> CarpetLscSettings.CommandPing))
                 .executes(context ->
                 {
                     CommandSourceStack source = context.getSource();
@@ -32,14 +32,14 @@ public final class PingCommand
 
                     if (player == null)
                     {
-                        source.sendFailure(Component.translatable("carpet-lsc-addition.ping.notPlayer"));
+                        source.sendFailure(LscText.translatable("carpet-lsc-addition.ping.notPlayer"));
                         return 0;
                     }
 
                     int latency = player.connection.latency();
 
                     source.sendSuccess(
-                            () -> Component.translatable("carpet-lsc-addition.ping.result", latency), false);
+                            () -> LscText.translatable("carpet-lsc-addition.ping.result", latency), false);
 
                     return latency;
                 }));

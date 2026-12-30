@@ -51,6 +51,9 @@ public final class ChatItemIcons
     /** The world the probe belongs to; a different world (or none) forces a fresh probe. */
     private static net.minecraft.world.level.Level probedLevel;
 
+    /** Whether the probe failure warning has already been logged for the current world. */
+    private static boolean warnedMissingFont;
+
     private ChatItemIcons()
     {
     }
@@ -69,6 +72,7 @@ public final class ChatItemIcons
         {
             probedLevel = Minecraft.getInstance().level;
             markerAvailable = null;
+            warnedMissingFont = false;
         }
 
         if (!isMarkerAvailable() || !hasItemToken(message))
@@ -95,8 +99,9 @@ public final class ChatItemIcons
             int width = Minecraft.getInstance().font.width(markerGlyph());
             markerAvailable = width == ICON_SIZE;
 
-            if (!markerAvailable)
+            if (!markerAvailable && !warnedMissingFont)
             {
+                warnedMissingFont = true;
                 CarpetLscAddition.LOGGER.warn(
                         "Chat item icons are disabled: the {} font is not available (width {} instead of {}). "
                                 + "Install Fabric API on the client to enable them.",
@@ -142,6 +147,23 @@ public final class ChatItemIcons
                                   float localMouseX, float localMouseY, boolean foreground,
                                   int screenMouseX, int screenMouseY)
     {
+        boolean[] hasMarker = {false};
+
+        line.accept((index, style, codepoint) ->
+        {
+            if (codepoint == MARKER)
+            {
+                hasMarker[0] = true;
+                return false;
+            }
+            return true;
+        });
+
+        if (!hasMarker[0])
+        {
+            return;
+        }
+
         List<Integer> codepoints = new ArrayList<>();
         List<Style> styles = new ArrayList<>();
 
@@ -151,11 +173,6 @@ public final class ChatItemIcons
             styles.add(style);
             return true;
         });
-
-        if (!codepoints.contains(MARKER))
-        {
-            return;
-        }
 
         List<FormattedCharSequence> prefix = new ArrayList<>(codepoints.size());
 

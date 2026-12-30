@@ -1,5 +1,6 @@
 package lifescicraft.carpetlsc.mixins;
 
+import lifescicraft.carpetlsc.CarpetLscSettings;
 import lifescicraft.carpetlsc.helpers.FastLeafDecay;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -34,7 +35,7 @@ public abstract class ServerPlayerGameModeFastLeafDecayMixin
     @Inject(method = "destroyBlock(Lnet/minecraft/core/BlockPos;)Z", at = @At("HEAD"))
     private void carpetLsc$captureBrokenState(BlockPos pos, CallbackInfoReturnable<Boolean> cir)
     {
-        this.carpetLsc$preBreakState = this.level.getBlockState(pos);
+        this.carpetLsc$preBreakState = CarpetLscSettings.FastLeafDecay ? this.level.getBlockState(pos) : null;
     }
 
     @Inject(method = "destroyBlock(Lnet/minecraft/core/BlockPos;)Z", at = @At("RETURN"))
@@ -43,7 +44,7 @@ public abstract class ServerPlayerGameModeFastLeafDecayMixin
         BlockState broken = this.carpetLsc$preBreakState;
         this.carpetLsc$preBreakState = null;
 
-        if (broken.is(BlockTags.LOGS) && cir.getReturnValueZ())
+        if (broken != null && broken.is(BlockTags.LOGS) && cir.getReturnValueZ())
         {
             FastLeafDecay.onLogBroken(this.level, pos);
         }

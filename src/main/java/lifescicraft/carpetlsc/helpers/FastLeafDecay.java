@@ -105,6 +105,11 @@ public final class FastLeafDecay
         {
             BlockPos neighbour = logPos.relative(direction);
 
+            if (!level.isLoaded(neighbour))
+            {
+                continue;
+            }
+
             if (isDecayableLeaf(level.getBlockState(neighbour)) && canopy.add(neighbour))
             {
                 layers.put(neighbour, 0);
@@ -127,6 +132,12 @@ public final class FastLeafDecay
             for (Direction direction : Direction.values())
             {
                 BlockPos neighbour = current.relative(direction);
+
+                if (!level.isLoaded(neighbour))
+                {
+                    continue;
+                }
+
                 BlockState state = level.getBlockState(neighbour);
 
                 if (state.is(BlockTags.LOGS))

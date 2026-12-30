@@ -26,6 +26,8 @@ public final class FarmlandTrample
 
     private static final String SCOPE_ALL = "all";
 
+    private static final int PRUNE_THRESHOLD = 1024;
+
     private static final Map<Level, Map<BlockPos, Streak>> STREAKS = new WeakHashMap<>();
 
     private FarmlandTrample()
@@ -37,13 +39,18 @@ public final class FarmlandTrample
      */
     public static boolean shouldTrample(Level level, BlockPos pos, Entity entity)
     {
+        String mode = CarpetLscSettings.NoFarmlandTrample;
+
+        if ("false".equals(mode))
+        {
+            return true;
+        }
+
         // The scope only narrows down who is protected; on its own it decides nothing.
         if (!SCOPE_ALL.equals(CarpetLscSettings.NoFarmlandTrampleScope) && !(entity instanceof Player))
         {
             return true;
         }
-
-        String mode = CarpetLscSettings.NoFarmlandTrample;
 
         if ("true".equals(mode))
         {
@@ -58,8 +65,15 @@ public final class FarmlandTrample
         }
 
         long now = level.getGameTime();
-        Map<BlockPos, Streak> blockStreaks = STREAKS.computeIfAbsent(level, key -> new HashMap<>());
-        Streak streak = blockStreaks.get(pos);
+        BlockPos key = pos.immutable();
+        Map<BlockPos, Streak> blockStreaks = STREAKS.computeIfAbsent(level, ignored -> new HashMap<>());
+
+        if (blockStreaks.size() > PRUNE_THRESHOLD)
+        {
+            blockStreaks.values().removeIf(entry -> now - entry.lastTick > STREAK_TICKS);
+        }
+
+        Streak streak = blockStreaks.get(key);
 
         if (streak == null || now - streak.lastTick > STREAK_TICKS)
         {
@@ -71,11 +85,11 @@ public final class FarmlandTrample
 
         if (streak.count > allowed)
         {
-            blockStreaks.remove(pos);
+            blockStreaks.remove(key);
             return true;
         }
 
-        blockStreaks.put(pos, streak);
+        blockStreaks.put(key, streak);
         return false;
     }
 

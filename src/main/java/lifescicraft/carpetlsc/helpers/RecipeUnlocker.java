@@ -53,6 +53,12 @@ public final class RecipeUnlocker
         }
 
         MinecraftServer server = CarpetServer.minecraft_server;
+
+        if (server == null)
+        {
+            return;
+        }
+
         Collection<RecipeHolder<?>> recipes = server.getRecipeManager().getRecipes();
 
         for (ServerPlayer player : server.getPlayerList().getPlayers())

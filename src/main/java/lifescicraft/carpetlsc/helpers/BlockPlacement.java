@@ -39,7 +39,7 @@ public final class BlockPlacement
     {
         BlockState vanilla = block.getStateForPlacement(context);
 
-        BlockState accelerated = AccurateBlockPlacement.alternativeBlockPlacement(block, context);
+        BlockState accelerated = AccurateBlockPlacement.alternativeBlockPlacement(block, context, vanilla);
         if (accelerated != null)
         {
             // The client asked for a specific state; honour it as-is.
@@ -97,7 +97,7 @@ public final class BlockPlacement
     }
 
     @SuppressWarnings("unchecked")
-    private static EnumProperty<Direction> firstDirectionProperty(BlockState state)
+    static EnumProperty<Direction> firstDirectionProperty(BlockState state)
     {
         for (Property<?> property : state.getProperties())
         {

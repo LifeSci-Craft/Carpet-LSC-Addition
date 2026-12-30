@@ -3,7 +3,7 @@
   "id": "carpet-lsc-addition",
   "version": "${version}",
   "name": "Carpet LSC Addition",
-  "description": "A fabric-carpet extension adding totem wrench, accurate block placement, /ping, fast leaf decay, emerald-villager temptation and daytime sleeping.",
+  "description": "A fabric-carpet extension adding 27 utility rules including totem wrench, accurate block placement, fast leaf decay, villager backpack, fletching table, and daytime sleeping.",
   "authors": [
     "LifeSci-Craft"
   ],

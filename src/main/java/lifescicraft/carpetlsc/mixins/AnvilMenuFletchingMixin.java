@@ -8,6 +8,7 @@ import net.minecraft.world.inventory.AnvilMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -120,16 +121,21 @@ public abstract class AnvilMenuFletchingMixin
             ItemStack second = menu.slots.get(1).getItem();
             int crafted = taken.getCount();
 
-            if (taken.is(net.minecraft.world.item.Items.SPECTRAL_ARROW))
+            if (taken.is(Items.SPECTRAL_ARROW))
             {
-                consume(first, crafted);
-                consume(second, crafted * 4);
+                // Inputs may sit in either slot order; match by item instead of slot index.
+                ItemStack dust = first.is(Items.GLOWSTONE_DUST) ? first : second;
+                ItemStack arrows = first == dust ? second : first;
+                consume(arrows, crafted);
+                consume(dust, crafted * 4);
             }
-            else if (taken.is(net.minecraft.world.item.Items.TIPPED_ARROW))
+            else if (taken.is(Items.TIPPED_ARROW))
             {
-                // One lingering potion covers a whole batch of eight arrows.
-                consume(first, crafted);
-                consume(second, 1);
+                // One lingering potion covers a whole batch of eight arrows, in either slot order.
+                ItemStack potion = first.is(Items.LINGERING_POTION) ? first : second;
+                ItemStack arrows = first == potion ? second : first;
+                consume(arrows, crafted);
+                consume(potion, 1);
             }
             else
             {
@@ -138,6 +144,8 @@ public abstract class AnvilMenuFletchingMixin
             }
 
             set(ItemStack.EMPTY);
+            menu.slotsChanged(menu.slots.get(0).container);
+            menu.broadcastChanges();
         }
 
         private static void consume(ItemStack stack, int amount)

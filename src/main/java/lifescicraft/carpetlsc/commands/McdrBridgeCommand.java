@@ -3,10 +3,11 @@ package lifescicraft.carpetlsc.commands;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import lifescicraft.carpetlsc.CarpetLscSettings;
+import lifescicraft.carpetlsc.helpers.LscText;
 import lifescicraft.carpetlsc.helpers.McdrBridge;
+import lifescicraft.carpetlsc.helpers.Permissions;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
@@ -28,8 +29,7 @@ public final class McdrBridgeCommand
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher)
     {
         dispatcher.register(Commands.literal(McdrBridge.COMMAND_PREFIX)
-                .requires(source -> CarpetLscSettings.McdrCommandBridge)
-                .requires(lifescicraft.carpetlsc.helpers.Permissions::isOp)
+                .requires(Permissions.opAnd(() -> CarpetLscSettings.McdrCommandBridge))
                 .then(Commands.argument("command", StringArgumentType.greedyString())
                         .executes(context ->
                         {
@@ -38,7 +38,7 @@ public final class McdrBridgeCommand
 
                             if (player == null)
                             {
-                                source.sendFailure(Component.translatable("carpet-lsc-addition.mcdr.notPlayer"));
+                                source.sendFailure(LscText.translatable("carpet-lsc-addition.mcdr.notPlayer"));
                                 return 0;
                             }
 

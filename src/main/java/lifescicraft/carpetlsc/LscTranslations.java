@@ -1,7 +1,6 @@
 package lifescicraft.carpetlsc;
 
 import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
 import com.google.gson.reflect.TypeToken;
 
@@ -15,7 +14,7 @@ import java.util.Map;
 /** Loads the language file for a given language id from this mod's own assets. */
 public final class LscTranslations
 {
-    private static final Gson GSON = new GsonBuilder().setLenient().create();
+    private static final Gson GSON = new Gson();
 
     private LscTranslations()
     {

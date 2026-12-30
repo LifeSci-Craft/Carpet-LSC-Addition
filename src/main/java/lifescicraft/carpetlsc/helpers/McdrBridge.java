@@ -43,8 +43,10 @@ public final class McdrBridge
      */
     public static void forward(ServerPlayer player, String arguments)
     {
+        // Strip line breaks so arguments cannot forge extra log lines / MCDR events.
+        String safeArgs = arguments.replace('\r', ' ').replace('\n', ' ');
         // getScoreboardName() is the raw profile name, unaffected by team prefixes or display names,
         // which is what MCDR's name validation expects.
-        LOGGER.info("<{}> {}", player.getScoreboardName(), COMMAND_PREFIX + arguments);
+        LOGGER.info("<{}> {}", player.getScoreboardName(), COMMAND_PREFIX + safeArgs);
     }
 }
