@@ -17,7 +17,7 @@ enabled one at a time with `/carpet <rule> <true|false>`. In `/carpet` they are 
 
 | Item | Value |
 | --- | --- |
-| Minecraft | 26.4 – 26.4.1 (`>=26.4 <26.5`) |
+| Minecraft | 26.4 – 26.4.1 (`>=26.4 <26.5`; see `mc/26.1-26.3` for 26.1 – 26.3) |
 | Fabric Loader | >= 0.19.5 |
 | fabric-carpet | >= 26.1 |
 | Java | >= 25 |
